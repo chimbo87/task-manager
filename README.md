@@ -15,7 +15,7 @@ The home page will be the first page you see when you open the application.
 
 The primary purpose of writing this software was to gain practical experience with building a full-featured web application from scratch. I wanted to understand how web frameworks handle routing, process form data, manage application state and render dynamic HTML templates. This project has helped me develop skills in JavaScript, Express.js and server-side templating that are essential for modern web development.
 
-
+[Software Demo Video] https://youtu.be/AjFLcD0xSmA
 
 # Web Pages
 
