@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Detail - <%= task.title %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Back button -->
+        <a href="/" class="btn-back">← Back to All Tasks</a>
+        
+        <div class="detail-header">
+            <h1>📝 Task Details</h1>
+            
+            <!-- Show status badge -->
+            <div class="status-badge <%= task.status %>">
+                <%= task.status === 'pending' ? '⏳ Pending' : '✅ Completed' %>
+            </div>
+        </div>
+        
+        <!-- Task Information -->
+        <div class="detail-content">
+            <div class="detail-field">
+                <label>Title:</label>
+                <h2><%= task.title %></h2>
+            </div>
+            
+            <div class="detail-field">
+                <label>Description:</label>
+                <p class="description-text">
+                    <%= task.description ? task.description : 'No description provided.' %>
+                </p>
+            </div>
+            
+            <div class="detail-field">
+                <label>Created:</label>
+                <p class="meta-text">
+                    <%= task.createdAt ? new Date(task.createdAt).toLocaleString() : 'Unknown' %>
+                </p>
+            </div>
+            
+            <div class="detail-field">
+                <label>Status:</label>
+                <p class="meta-text">
+                    <span class="status-text <%= task.status %>">
+                        <%= task.status === 'pending' ? '⏳ Pending' : '✅ Completed' %>
+                    </span>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="detail-actions">
+            <!-- Toggle Status Form -->
+            <form action="/task/<%= task.id %>/toggle" method="POST" class="action-form">
+                <button type="submit" class="btn-toggle">
+                    <%= task.status === 'pending' ? '✅ Mark Complete' : '↩️ Mark Pending' %>
+                </button>
+            </form>
+            
+            <!-- Delete Form -->
+            <form action="/task/<%= task.id %>/delete" method="POST" class="action-form">
+                <button type="submit" class="btn-delete" onclick="return confirm('Are you sure you want to delete this task?')">
+                    🗑️ Delete Task
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

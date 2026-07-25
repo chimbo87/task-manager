@@ -1,0 +1,428 @@
+/* style.css - Basic styling for Task Manager */
+
+/* Reset some default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Headings */
+h1 {
+    color: #2c3e50;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #34495e;
+    margin: 20px 0 10px 0;
+}
+
+/* Add task button */
+.btn-add {
+    display: inline-block;
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-add:hover {
+    background-color: #2980b9;
+}
+
+/* Task sections layout */
+.task-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Individual task section */
+.task-section {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.task-section h2 {
+    margin-top: 0;
+    font-size: 1.1em;
+}
+
+/* Task lists */
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+
+.task-item {
+    background: white;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    border-left: 4px solid #ccc;
+    transition: transform 0.2s;
+}
+
+.task-item:hover {
+    transform: translateX(5px);
+}
+
+/* Different colors for pending vs completed */
+.task-item.pending {
+    border-left-color: #e67e22;
+}
+
+.task-item.completed {
+    border-left-color: #27ae60;
+    opacity: 0.8;
+}
+
+.task-item a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+}
+
+.task-item a:hover {
+    color: #3498db;
+}
+
+.task-description {
+    display: block;
+    font-size: 0.9em;
+    color: #7f8c8d;
+    margin-top: 3px;
+}
+
+/* Empty message */
+.empty-message {
+    color: #95a5a6;
+    font-style: italic;
+    padding: 10px 0;
+}
+
+/* Form styling */
+.task-form {
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+.required {
+    color: #e74c3c;
+}
+
+.hint {
+    display: block;
+    color: #95a5a6;
+    font-size: 0.85em;
+    margin-top: 4px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn-submit {
+    background-color: #27ae60;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #219a52;
+}
+
+.btn-cancel {
+    background-color: #e74c3c;
+    color: white;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    display: inline-block;
+}
+
+.btn-cancel:hover {
+    background-color: #c0392b;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 600px) {
+    .task-sections {
+        grid-template-columns: 1fr;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+/* ============ DETAIL PAGE STYLES ============ */
+
+/* Back button */
+.btn-back {
+    display: inline-block;
+    color: #3498db;
+    text-decoration: none;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.btn-back:hover {
+    text-decoration: underline;
+}
+
+/* Detail header with status badge */
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.detail-header h1 {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Status badge */
+.status-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.status-badge.pending {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffc107;
+}
+
+.status-badge.completed {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #28a745;
+}
+
+/* Detail content */
+.detail-content {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.detail-field {
+    margin-bottom: 20px;
+}
+
+.detail-field:last-child {
+    margin-bottom: 0;
+}
+
+.detail-field label {
+    display: block;
+    font-weight: bold;
+    color: #6c757d;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.detail-field h2 {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.description-text {
+    font-size: 1.1em;
+    color: #34495e;
+    line-height: 1.8;
+    margin: 5px 0;
+    padding: 10px;
+    background: white;
+    border-radius: 4px;
+    border-left: 3px solid #3498db;
+}
+
+.meta-text {
+    color: #6c757d;
+    margin: 5px 0;
+}
+
+.status-text {
+    font-weight: bold;
+}
+
+.status-text.pending {
+    color: #e67e22;
+}
+
+.status-text.completed {
+    color: #27ae60;
+}
+
+/* Action buttons */
+.detail-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.action-form {
+    flex: 0 0 auto;
+}
+
+.btn-toggle {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-toggle:hover {
+    background-color: #2980b9;
+}
+
+.btn-delete {
+    background-color: #e74c3c;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-delete:hover {
+    background-color: #c0392b;
+}
+
+/* Responsive for detail page */
+@media (max-width: 600px) {
+    .detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .detail-actions {
+        flex-direction: column;
+    }
+    
+    .action-form {
+        width: 100%;
+    }
+    
+    .btn-toggle,
+    .btn-delete {
+        width: 100%;
+    }
+}
+
+/* Task statistics */
+.task-stats {
+    display: flex;
+    gap: 20px;
+    background: #e8f0fe;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.task-stats span {
+    font-size: 0.95em;
+}
+
+.task-stats strong {
+    color: #2c3e50;
+}
+
+/* Task meta info on home page */
+.task-meta {
+    display: block;
+    font-size: 0.75em;
+    color: #95a5a6;
+    margin-top: 2px;
+}

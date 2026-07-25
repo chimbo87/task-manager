@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Home</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Task Manager</h1>
+        
+        <a href="/add" class="btn-add">➕ Add New Task</a>
+        
+        <!-- Show total task count -->
+        <div class="task-stats">
+            <span>📊 Total: <strong><%= pendingTasks.length + completedTasks.length %></strong> tasks</span>
+            <span>⏳ Pending: <strong><%= pendingTasks.length %></strong></span>
+            <span>✅ Completed: <strong><%= completedTasks.length %></strong></span>
+        </div>
+        
+        <div class="task-sections">
+            <!-- PENDING TASKS SECTION -->
+            <div class="task-section">
+                <h2>⏳ Pending Tasks</h2>
+                
+                <% if (pendingTasks.length === 0) { %>
+                    <p class="empty-message">No pending tasks. Great job! 🎉</p>
+                <% } else { %>
+                    <ul class="task-list">
+                        <% pendingTasks.forEach(task => { %>
+                            <li class="task-item pending">
+                                <a href="/task/<%= task.id %>">
+                                    <strong><%= task.title %></strong>
+                                    <% if (task.description) { %>
+                                        <span class="task-description"><%= task.description %></span>
+                                    <% } %>
+                                    <span class="task-meta">Created: <%= new Date(task.createdAt).toLocaleDateString() %></span>
+                                </a>
+                            </li>
+                        <% }) %>
+                    </ul>
+                <% } %>
+            </div>
+            
+            <!-- COMPLETED TASKS SECTION -->
+            <div class="task-section">
+                <h2>✅ Completed Tasks</h2>
+                
+                <% if (completedTasks.length === 0) { %>
+                    <p class="empty-message">No completed tasks yet. Keep going! 💪</p>
+                <% } else { %>
+                    <ul class="task-list">
+                        <% completedTasks.forEach(task => { %>
+                            <li class="task-item completed">
+                                <a href="/task/<%= task.id %>">
+                                    <strong><%= task.title %></strong>
+                                    <% if (task.description) { %>
+                                        <span class="task-description"><%= task.description %></span>
+                                    <% } %>
+                                    <span class="task-meta">Completed</span>
+                                </a>
+                            </li>
+                        <% }) %>
+                    </ul>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
